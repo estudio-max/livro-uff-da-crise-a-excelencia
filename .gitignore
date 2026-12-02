@@ -1,0 +1,21 @@
+# gerados (refeitos por gerar_designcraft.py; o PDF final vai na Release do GitHub)
+PROJETO_LIVRO/provas/*.png
+PROJETO_LIVRO/provas/*.pdf
+PROJETO_LIVRO/designcraft/livro.designcraft
+PROJETO_LIVRO/designcraft/semente.designcraft
+PROJETO_LIVRO/designcraft/livro.dcs
+PROJETO_LIVRO/imagens_cmyk/
+# frente de tratamento de fotos: pesos do modelo e amostras (ver README_PIPELINE.md)
+modelos/
+AMOSTRAS_TESTE/
+# locais
+__pycache__/
+.pytest_cache/
+REVISAO/*.log
+REVISAO/*.orig.py
+*.docx
+WhatsApp Image *.jpeg
+relatorio-auditoria-acessibilidade-secti.md
+PROJETO_LIVRO/designcraft/*.dcs
+PROJETO_LIVRO/designcraft/semente_capa.designcraft
+PROJETO_LIVRO/designcraft/capa_*.designcraft

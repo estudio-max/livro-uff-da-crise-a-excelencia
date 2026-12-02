@@ -1,0 +1,76 @@
+[
+ {
+  "antes": "equipes do hospital.\nEm salas",
+  "depois": "equipes do Hospital.\nEm salas",
+  "motivo": "Par. 991 do .docx (hospital -> Hospital, fól. 220). A troca automática não achou este trecho (o livro quebra o parágrafo antes de 'Em salas') e aplicou a do par. 991 no trecho idêntico do par. 993 (fól. 221), que depois ficou como 'já estava assim'; este ponto ficou sem a correção."
+ },
+ {
+  "antes": "onde a universidade mantém campi.\nEm Macaé",
+  "depois": "onde a Universidade mantém campi.\nEm Macaé",
+  "motivo": "Par. 187 do .docx (universidade -> Universidade, fól. 39). Não encontrada porque o livro quebra o parágrafo antes de 'Em Macaé'."
+ },
+ {
+  "antes": "contribuição ambiental da universidade.",
+  "depois": "contribuição ambiental da Instituição.",
+  "motivo": "Par. 447 do .docx (universidade -> Instituição, fól. 98). Não encontrada porque no .docx o parágrafo termina com espaço após o ponto."
+ },
+ {
+  "antes": "após a entrega. \nEnquanto preparava",
+  "depois": "após a entrega.\nEnquanto preparava",
+  "motivo": "Par. 326 do .docx (fól. 71): o revisor apagou a última frase do parágrafo ('Enquanto isso, a gestão também recuperou...'); a troca automática deixou o espaço que a antecedia no fim do parágrafo."
+ },
+ {
+  "antes": "licitatórios prontos, condição para que\nA destinação",
+  "depois": "licitatórios prontos, condição para que a Universidade pudesse responder às oportunidades no momento em que surgiam.\nA destinação",
+  "motivo": "Par. 180, fól. 37: frase cortada na boneca; final restaurado do .docx. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "Faculdade de Letras da UFF.",
+  "depois": "Faculdade de Letras da UFRJ.",
+  "motivo": "Par. 28, fól. 9: Marco Lucchesi é professor da UFRJ. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "necessário para obtê-lo ano após ano",
+  "depois": "necessário para obtê-lo, ano após ano.",
+  "motivo": "Par. 183, fól. 37: pontuação. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "menos da metade do custeio de que necessitava.\n",
+  "depois": "menos da metade do custeio de que necessitava, com um orçamento de capital radicalmente reduzido a uma pequena fração do que fora uma década antes.\n",
+  "motivo": "Par. 106, fól. 21: trecho omitido no livro. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "tomadas sob pressão, sempre com",
+  "depois": "tomadas sob pressão, muitas vezes sem margem para erro, sobre passivos orçamentários-financeiros, contratos, captação de recursos, parcerias e relação com fornecedores, sempre com",
+  "motivo": "Par. 106, fól. 21: trecho omitido no livro. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "Em junho de 2019, a administração abriu as contas à comunidade. A nota publicada em 12 de junho é, até hoje, o documento mais claro do que significava administrar a UFF naquele ano.",
+  "depois": "Em junho de 2019, a administração abriu as contas à comunidade, realizou apresentações no Conselho Universitário, divulgou à imprensa, realizou dezenas de agendas de apresentação para dentro e fora da UFF. A nota publicada em 12 de junho é, até hoje, o documento mais transparente já produzido pela Universidade sobre sua própria situação financeira, e o retrato que ela desenha explica tudo o que veio depois.",
+  "motivo": "Par. 116, fól. 24: redação do .docx revisado. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "R$ 29,58 bi",
+  "depois": "R$ 29,58 bilhões",
+  "folio": 23,
+  "motivo": "Par. 112, fól. 23. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "R$ 5,84 bi",
+  "depois": "R$ 5,84 bilhões",
+  "folio": 23,
+  "motivo": "Par. 113, fól. 23. Decisão do dono do livro em 02/12/2026: seguir o .docx (diferença não marcada pelo revisor)."
+ },
+ {
+  "antes": "31",
+  "depois": "31/03/2025",
+  "folio": 104,
+  "motivo": "Fól. 104: a boneca partiu a data entre o número e a legenda; .docx par. 473: '31/03/2025 — adesão à Agenda Ambiental...'."
+ },
+ {
+  "antes": "/03/2025 · ADESÃO À AGENDA AMBIENTAL NA ADMINISTRAÇÃO PÚBLICA (A3P)",
+  "depois": "ADESÃO À AGENDA AMBIENTAL NA ADMINISTRAÇÃO PÚBLICA (A3P)",
+  "folio": 104,
+  "motivo": "Fól. 104: resto da data partida (ver ajuste anterior)."
+ }
+]

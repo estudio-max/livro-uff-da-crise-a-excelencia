@@ -1,0 +1,13 @@
+script: 6677 passos; {'quadros_texto': 842, 'imagens': 172, 'formas': 322, 'caminhos_omitidos': 12, 'creditos': 15}; fotos: {'alinhada pelo conteúdo': 155, 'boneca: sem original em IMAGENS': 11, 'boneca: sem foto tratada': 6}
+salvo: C:\Users\estud\Downloads\Fotos do LIVRO da UFF\PROJETO_LIVRO\designcraft\livro.designcraft
+validate-pdf x4: ok {
+  "issues": [],
+  "path": "C:\\Users\\estud\\Downloads\\Fotos do LIVRO da UFF\\PROJETO_LIVRO\\provas\\livro_impressao_cmyk.pdf",
+  "standard": "PDF/X-4",
+  "valid": true,
+  "warnings": []
+}
+cores fora de CMYK no PDF: nenhuma
+preflight: {'missingFontStyle': 1, 'missingGlyphs': 5, 'lowResolution': 290}; quadros com texto excedente: 0
+páginas mais diferentes da boneca: [{'folio': 223, 'diferenca': 0.0905}, {'folio': 37, 'diferenca': 0.0499}, {'folio': 85, 'diferenca': 0.0482}, {'folio': 88, 'diferenca': 0.047}, {'folio': 139, 'diferenca': 0.0449}, {'folio': 96, 'diferenca': 0.044}, {'folio': 243, 'diferenca': 0.0425}, {'folio': 99, 'diferenca': 0.0417}]
+saiu com 0

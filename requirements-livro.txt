@@ -1,0 +1,9 @@
+# Para gerar o livro (PROJETO_LIVRO): versões usadas na máquina original
+PyMuPDF==1.27.2.3
+Pillow==12.2.0
+pillow-heif==1.8.1
+numpy==2.4.6
+opencv-python==5.0.0.93
+lxml==6.1.1
+python-docx==1.2.0
+pytest==9.1.1
