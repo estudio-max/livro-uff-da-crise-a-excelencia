@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remonta as duas capas do livro no DesignCraft, em 230 mm, e exporta PDF/X-4 todo em CMYK.
+"""Remonta as capas do livro no DesignCraft em capa dura (revestimento 528 × 270 mm) e exporta PDF/X-4 em CMYK.
 
 As capas vêm da boneca (PDF de 415×200 mm, lombada entre x=200 e x=215; ver dados/). Aqui cada medida passa de
 "mm da boneca" para mm reais: cada painel é ampliado 15% (como o miolo) e a lombada ganha a largura LOMBADA.
@@ -23,13 +23,23 @@ import extrair as ex
 import gerar_designcraft as g
 
 RAIZ, DC = g.RAIZ, g.DC
-PT0, AMP = g.PT0, g.AMPLIACAO
-# a mesma do original (mesmo papel e mesmo número de páginas); confirmar com a gráfica
-LOMBADA = 15.0
-PAINEL = 230.0  # mm reais de cada capa
+# Capa dura, pelo orçamento da gráfica (03/12/2026): revestimento 528 × 270 mm, papelão 235 × 235 mm, lombada 18 mm.
+# A conta fecha com dobra de 17,5 mm e canaleta de 2,5 mm de cada lado da lombada:
+# 17,5 + 235 + 2,5 + 18 + 2,5 + 235 + 17,5 = 528 e 17,5 + 235 + 17,5 = 270. Confirmar com o gabarito da gráfica.
+TABUA = 235.0  # papelão (mm)
+LOMBADA_LIVRO = 18.0
+CANALETA = 2.5
+DOBRA = 17.5  # revestimento que dobra para dentro do papelão: faz o papel da sangria
+PT0 = g.PT0
+AMP = TABUA / 200  # o desenho da boneca (200 mm) ocupa a tábua inteira
+LOMBADA = LOMBADA_LIVRO + 2 * CANALETA  # espaço entre as tábuas
+PAINEL = TABUA
 LARGURA = 2 * PAINEL + LOMBADA
-ALTURA = 230.0
-SANGRIA = 3.0  # mm reais
+ALTURA = TABUA
+SANGRIA = DOBRA
+COBRIR_QUINA = 8.0  # as fotos dos painéis passam este tanto da borda do papelão (cobrem a quina e a dobra visível)
+FOTO_4CAPA = RAIZ.parent / "IMAGENS" / "IACS 1.jpeg"
+LOGO_4CAPA_SOBE = 40.0  # mm: o logo da 4ª capa sobe para dar lugar à foto
 BONECA_LOMBADA = (200.0, 215.0)  # limites da lombada na boneca (mm)
 AZUL = "#14284b"
 CORES_LOGO = {"claro": "#ffffff", "fundo": AZUL}
@@ -111,6 +121,46 @@ def entreletra_lombada() -> int:
 
 
 # ---------------------------------------------------------------- dados e imagens
+
+# Pedidos de 03/12/2026. Título da 1ª capa 30% maior: cresce para cima a partir da base de "à excelência", e o fio
+# dourado sobe junto. Foto IACS 1 na 4ª capa, em faixa de largura inteira no pé (a foto é panorâmica, 2048×988:
+# esticada no painel quadrado perderia metade do prédio e ficaria com ~95 ppi).
+AUMENTO_TITULO = 1.3
+
+
+def ampliar_titulo(linhas: list[dict], formas: list[dict], fator: float = AUMENTO_TITULO) -> None:
+    """Amplia as linhas de título da capa (papel titulo-capitulo) em torno da base da última, e sobe os fios que
+    ficam logo acima delas pela mesma diferença."""
+    tit = [l for l in linhas if l["papel"] == "titulo-capitulo"]
+    if not tit:
+        return
+    base, topo = max(l["y1"] for l in tit), min(l["y0"] for l in tit)
+    for l in tit:
+        l["y0"], l["y1"] = base - (base - l["y0"]) * fator, base - (base - l["y1"]) * fator
+        l["x1"] = l["x0"] + (l["x1"] - l["x0"]) * fator
+        l["corpo"] = round(l["corpo"] * fator, 2)
+    sobe = (base - topo) * (fator - 1)
+    for f in formas:
+        if float(f["x1"]) - float(f["x0"]) <= 100 and topo - 10 <= float(f["y0"]) < topo:
+            f["y0"], f["y1"] = str(float(f["y0"]) - sobe), str(float(f["y1"]) - sobe)
+
+
+def faixa_4capa(largura_px: int, altura_px: int) -> list[float]:
+    """Caixa (mm reais) da foto da 4ª capa: largura inteira do painel esquerdo (da dobra até a lombada), no pé."""
+    x0, x1 = -SANGRIA, PAINEL
+    h = (x1 - x0) * altura_px / largura_px
+    return [x0, ALTURA + SANGRIA - h, x1, ALTURA + SANGRIA]
+
+
+def cobrir_painel(inteira: list[float], zona: str, d: float = COBRIR_QUINA) -> list[float]:
+    """Amplia a imagem (em torno do centro, sem distorcer) até cobrir o painel e passar `d` mm das bordas de fora
+    do papelão: a foto da boneca só ia 3 mm além do corte."""
+    alvo = [-d, -d, PAINEL, ALTURA + d] if zona == "esq" else [PAINEL + LOMBADA, -d, LARGURA + d, ALTURA + d]
+    x0, y0, x1, y1 = inteira
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    f = max(1.0, (cx - alvo[0]) / (cx - x0), (alvo[2] - cx) / (x1 - cx), (cy - alvo[1]) / (cy - y0), (alvo[3] - cy) / (y1 - cy))
+    return [cx - (cx - x0) * f, cy - (cy - y0) * f, cx + (x1 - cx) * f, cy + (y1 - cy) * f]
+
 
 def ler_csv(nome: str, doc: str) -> list[dict]:
     with (RAIZ / "dados" / nome).open(encoding="utf-8-sig") as f:
@@ -228,6 +278,8 @@ def montar(doc: str, tratadas: dict) -> g.Script:
     linhas = [l for l in ler_linhas(doc) if l["x1"] > BONECA_LOMBADA[1]]  # a linha da lombada é montada à mão
     formas = ultimos_retangulos(ler_csv("formas.csv", doc))
     imagens = ler_csv("imagens.csv", doc)
+    if doc == "capa_externa":
+        ampliar_titulo(linhas, formas)
 
     cores = {l["cor"] for l in linhas} | {f["cor"] for f in formas} | {AZUL, COR_SUBTITULO_LOMBADA}
     for c in sorted(cores - {"#ffffff"}):
@@ -247,6 +299,8 @@ def montar(doc: str, tratadas: dict) -> g.Script:
         s.add("guide.add", orientation="vertical", position=x * PT0, spread=0, page=0)
 
     # fundos grandes -> imagens -> fio sobre imagem -> fundo da lombada -> logo da lombada -> textos
+    if doc == "capa_externa":  # o revestimento inteiro, inclusive a dobra
+        retangulo(s, [-SANGRIA, -SANGRIA, LARGURA + SANGRIA, ALTURA + SANGRIA], AZUL)
     grandes = [f for f in formas if not e_lombada(f) and float(f["x1"]) - float(f["x0"]) > 100]
     pequenas = [f for f in formas if not e_lombada(f) and float(f["x1"]) - float(f["x0"]) <= 100]
     for f in grandes:
@@ -260,7 +314,20 @@ def montar(doc: str, tratadas: dict) -> g.Script:
             continue
         zona = zona_de(float(im["quadro_x0_mm"]), float(im["quadro_x1_mm"]))
         quadro = [float(im[f"quadro_{k}_mm"]) for k in ("x0", "y0", "x1", "y1")]
-        imagem(s, arquivo, recortar_quadro(mapear_caixa(quadro, zona), zona), mapear_caixa(inteira, zona))
+        caixa = cobrir_painel(mapear_caixa(inteira, zona), zona)
+        q = recortar_quadro(mapear_caixa(quadro, zona), zona)
+        q = [min(q[0], caixa[0]) if zona == "dir" else max(caixa[0], -SANGRIA), max(caixa[1], -SANGRIA),
+             min(caixa[2], LARGURA + SANGRIA) if zona == "dir" else min(caixa[2], PAINEL), min(caixa[3], ALTURA + SANGRIA)]
+        if zona == "dir":
+            q[0] = max(q[0], PAINEL + LOMBADA)
+        if doc == "capa_externa" and zona == "esq" and FOTO_4CAPA.exists():  # logo sobe; o azul de baixo continua
+            caixa = [caixa[0], caixa[1] - LOGO_4CAPA_SOBE, caixa[2], caixa[3] - LOGO_4CAPA_SOBE]
+            q = [q[0], q[1], q[2], q[3] - LOGO_4CAPA_SOBE]
+        imagem(s, arquivo, q, caixa)
+    if doc == "capa_externa" and FOTO_4CAPA.exists():  # foto IACS 1 em faixa no pé da 4ª capa
+        with Image.open(FOTO_4CAPA) as o:
+            caixa = faixa_4capa(o.width, o.height)
+        imagem(s, g.imagem_cmyk(FOTO_4CAPA), caixa, caixa)
     for f in pequenas:
         retangulo(s, mapear_caixa([float(f[k]) for k in ("x0", "y0", "x1", "y1")]), f["cor"])
     for f in formas:

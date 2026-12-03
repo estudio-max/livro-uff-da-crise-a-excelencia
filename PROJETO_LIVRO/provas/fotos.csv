@@ -1,8 +1,8 @@
 ﻿folio;quadro;origem;arquivo_usado;situacao;autor;ppi;px_para_300ppi
 4;pag004_1.jpeg;FOTO 3.jpg;FOTO 3 - Crédito - DIVISAO DE IMAGENS - SCS-UFF.jpg;alinhada pelo conteúdo;Divisao de imagens/SCS-UFF;303;4194x2796
 5;pag005_1.jpeg;FOTO 4.jpeg;FOTO 4 - Crédito - AUTOR NÃO INFORMADO.jpg;alinhada pelo conteúdo;;260;2219x1465
-6;pag006_1.jpeg;FOTO 5.jpg;FOTO 36 - Crédito - AUTOR NÃO INFORMADO.jpg;trocada a pedido por FOTO 36.JPG;;649;3726x2794
-8;pag008_1.jpeg;;FOTO 38 - Crédito - AUTOR NÃO INFORMADO.jpg;trocada a pedido por FOTO 38.jpg;;261;4967x2794
+6;pag006_1.jpeg;FOTO 5.jpg;UFF CAMPOS 1.jpg;trocada a pedido por UFF CAMPOS 1.jpeg;;129;3726x2794
+8;pag008_1.jpeg;;FACULDADE MEDICINA 2.jpg;trocada a pedido por FACULDADE MEDICINA 2.tif;;220;3975x2794
 10;pag010_1.jpeg;FOTO 7.jpg;FOTO 7 - Crédito - JOAO FANARA.jpg;alinhada pelo conteúdo;Joao Fanara;279;2796x3728
 12;pag012_1.jpeg;;pag012_1.jpg;boneca: sem original em IMAGENS;;265;2796x2919
 14;pag014_1.jpeg;FOTO 9.jpeg;FOTO 9 - Crédito - AUTOR NÃO INFORMADO.jpg;alinhada pelo conteúdo;;268;3376x2796
@@ -165,7 +165,7 @@
 234;pag234_2.jpeg;FOTO 158.png;FOTO 158 - Crédito - AUTOR NÃO INFORMADO.jpg;alinhada pelo conteúdo;;411;2493x1406
 235;pag235_1.jpeg;FOTO 159.png;FOTO 159 - Crédito - AUTOR NÃO INFORMADO.jpg;alinhada pelo conteúdo;;261;5020x2796
 237;pag237_1.jpeg;FOTO 160.jpg;FOTO 160 - Crédito - JOAO FANARA.jpg;alinhada pelo conteúdo;JOAO FANARA;525;2796x1868
-238;pag238_1.jpeg;FOTO 161 A.jpg;FOTO 161 A - Crédito - JOAO FANARA.jpg;alinhada pelo conteúdo;JOAO FANARA;664;2213x1477
+238;pag238_1.jpeg;FOTO 161 A.jpg;FOTO 161 A - Crédito - JOAO FANARA.jpg;"alinhada pelo conteúdo; encostada no alto do quadro";JOAO FANARA;664;2213x1477
 239;pag239_1.jpeg;FOTO 161.jpg;FOTO 161 - Crédito - JOAO FANARA.jpg;alinhada pelo conteúdo;JOAO FANARA;351;4188x2796
 240;pag240_1.jpeg;FOTO 162.webp;FOTO 162 - Crédito - AUTOR NÃO INFORMADO.jpg;alinhada pelo conteúdo;;261;5582x2878
 241;pag241_1.jpeg;FOTO 38.jpg;pag241.jpg;original com degradê refeito (58% sob o texto);;261;5596x2884

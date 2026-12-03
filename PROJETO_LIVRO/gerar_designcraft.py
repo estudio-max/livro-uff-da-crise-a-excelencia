@@ -412,7 +412,10 @@ ESCURECIDAS = {65: "FOTO 38.jpg", 72: "FOTO 169.JPG", 83: "FOTO 50.jpeg", 135: "
 # Sem original em ../IMAGENS: a própria imagem da boneca é clareada (parte do véu azul é desfeita).
 CLAREAR_BONECA = {77, 154}
 # Fotos de página inteira trocadas a pedido (02/12/2026): Campos dos Goytacazes no fólio 6, IACS no fólio 8.
-TROCAS = {6: "FOTO 36.JPG", 8: "FOTO 38.jpg"}
+# Fotos novas enviadas em 03/12/2026 (../IMAGENS): sem tratamento da frente de imagem, entram convertidas para CMYK.
+TROCAS = {6: "UFF CAMPOS 1.jpeg", 8: "FACULDADE MEDICINA 2.tif"}
+# Quadros em que a foto encosta no alto (o corte passa para baixo): fólio 238, para não cortar rostos (03/12/2026).
+ENQUADRAR_NO_TOPO = {238}
 AZUL_MARINHO = "#14284b"
 LUMINANCIA_MAX = 0.18  # fundo sob o texto branco: contraste >= 4,5:1 (WCAG AA) com luminância relativa <= 0,18
 RAMPA_MM = 40.0  # o degradê começa este tanto acima do topo do texto (mm da boneca)
@@ -732,13 +735,22 @@ def montar(pags, linhas_por_pag, imagens_por_pag, formas_por_pag, mapa, hifeniza
                 forma(f)
         for im, q4 in zip(imagens_por_pag[p["folio"]], quadros):
             f = escolher_foto(im, tratadas)
-            if p["folio"] in TROCAS and TROCAS[p["folio"]] in tratadas:
-                t = tratadas[TROCAS[p["folio"]]]
+            if p["folio"] in TROCAS:
+                nome = TROCAS[p["folio"]]
+                if nome in tratadas:
+                    t = tratadas[nome]
+                else:  # foto nova, sem tratamento: o original, convertido para CMYK
+                    original = RAIZ.parent / "IMAGENS" / nome
+                    with Image.open(original) as o:
+                        t = {"caminho": imagem_cmyk(original), "w": o.width, "h": o.height, "autor": ""}
                 caixa = cobrir(q4, t["w"], t["h"])
                 f = {"caminho": t["caminho"], "caixa": caixa, "da_boneca": False, "autor": t["autor"],
                      "situacao": f"trocada a pedido por {TROCAS[p['folio']]}",
                      "ppi": round(t["w"] / (caixa[2] * AMPLIACAO / 25.4)),
                      "px_para_300ppi": f"{math.ceil(caixa[2] * AMPLIACAO / 25.4 * 300)}x{math.ceil(caixa[3] * AMPLIACAO / 25.4 * 300)}"}
+            if p["folio"] in ENQUADRAR_NO_TOPO:
+                f["caixa"] = [f["caixa"][0], q4[1], f["caixa"][2], f["caixa"][3]]
+                f["situacao"] += "; encostada no alto do quadro"
             if p["folio"] in CLAREAR_BONECA:
                 topo = min(l["y0"] for l in linhas_por_pag[p["folio"]] if l["papel"] != "rodape")
                 f["caminho"], reducao = clarear_boneca(f["caminho"], topo, f["caixa"])
